@@ -1,10 +1,16 @@
+using System;
+using System.Reflection;
 using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
 using Client.Helpers;
 using Client.ViewModels;
-using Client.Views;
+using Infrastructure.Data.Testdata;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Logging;
 
 namespace Client;
 
@@ -17,24 +23,43 @@ public partial class App : Application
 
     public override void OnFrameworkInitializationCompleted()
     {
-        // Skapa en instans(en copia av en class)
         var collection = new ServiceCollection();
-
         collection.AddServices();
 
 
+        var builder = Host.CreateApplicationBuilder();
+        builder.Configuration.AddUserSecrets(Assembly.GetExecutingAssembly());
+
+        var connectionString = builder.Configuration.GetConnectionString("pgsql");
+
+        collection.AddDbContext<MormorDagnysDbContext>(options =>
+        {
+            options.UseNpgsql(connectionString);
+            options.LogTo(Console.WriteLine, LogLevel.Information);
+        });
 
         var serviceProvider = collection.BuildServiceProvider();
-
         var vm = serviceProvider.GetRequiredService<MainWindowViewModel>();
+
+        // var context = serviceProvider.GetRequiredService<RunStoreDbContext>();
+
+        // try
+        // {
+        //     context.Database.Migrate();
+        //     SeedData.AddData(context);
+        // }
+        // catch (Exception ex)
+        // {
+        //     Console.WriteLine(ex.Message);
+        //     throw;
+        // }
+
 
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
             desktop.MainWindow = new MainWindow()
             {
-                // Kopplar på vår ViewModel till vår View
                 DataContext = vm
-
             };
         }
 

@@ -13,6 +13,28 @@
             <vm:MainWindowViewModel></vm:MainWindowViewModel>
         </Design.DataContext>
 
+    <Grid ColumnDefinitions="Auto,*" Background="{DynamicResource BackgroundColor}">
+        <Border Padding="10" Background="{DynamicResource PrimaryBackgroundGradient}">
+            <Grid RowDefinitions="*,Auto">
+                   
 
-        
+                <StackPanel Grid.Row="0" Spacing="10">
+                    <StackPanel Orientation="Horizontal" Spacing="20">
+                        <TextBlock VerticalAlignment="Center" Text="Westcoast Education" FontSize="20" Foreground="{DynamicResource ForegroundColor}" />
+                    </StackPanel>
+                    
+                    <Button Classes="button" Command="{Binding GoToHomeCommand}">
+                        <StackPanel Spacing="20" Orientation="Horizontal">
+                            <Label Padding="0 6" FontFamily="{DynamicResource IconFont}" Content="&#xE2C6;" />
+                            <Label Content="Home" />
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+                
+            </Grid>
+         </Border>
+         <ContentControl Grid.Column="1" Padding="20" Content="{Binding CurrentView}" />
+        </Grid>
+
+       
 </Window>

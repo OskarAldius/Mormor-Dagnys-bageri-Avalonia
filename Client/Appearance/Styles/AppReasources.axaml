@@ -1,0 +1,18 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- Add Resources Here -->
+
+
+  <LinearGradientBrush x:Key="PrimaryBackgroundGradient" StartPoint="0% 0%" EndPoint="100% 0%">
+            <GradientStop Offset="0" Color="#C7AF61"/>
+            <GradientStop Offset="1" Color="#3B371F"/>
+        </LinearGradientBrush>
+<SolidColorBrush x:Key="BackgroundColor">#C7AF61</SolidColorBrush>
+<SolidColorBrush x:Key="ForegroundColor">#E7EAC7</SolidColorBrush>
+<SolidColorBrush x:Key="ChangeBrush">#1D8A3C</SolidColorBrush>
+<SolidColorBrush x:Key="DeleteBrush">#BC2214</SolidColorBrush>
+<SolidColorBrush x:Key="InputBackground">#C7AF61</SolidColorBrush>
+<SolidColorBrush x:Key="InputBorder">#3B371F</SolidColorBrush>
+<SolidColorBrush x:Key="AccentBorder">#E7EAC7</SolidColorBrush>
+<SolidColorBrush x:Key="DividerBrush">#FFFFFF</SolidColorBrush>
+</ResourceDictionary>

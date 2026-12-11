@@ -14,10 +14,13 @@ public class MormorDagnysDbContext(DbContextOptions options) : DbContext(options
     public DbSet<RecipeIngredient> RecipeIngredients { get; set; }
     public DbSet<Supplier> Suppliers { get; set; }
     public DbSet<SupplierProduct> SupplierProducts { get; set; }
+    public DbSet<Address> Addresses { get; set; }
+    public DbSet<Email> Emails { get; set; }
+    public DbSet<Phone> Phones { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        modelBuilder.ApplyConfiguration(new IngredientConfiguraion());
+        modelBuilder.ApplyConfiguration(new IngredientConfiguration());
         modelBuilder.ApplyConfiguration(new InventoryConfiguration());
         modelBuilder.ApplyConfiguration(new ProductConfiguration());
         modelBuilder.ApplyConfiguration(new PurchaseConfiguration());
@@ -25,6 +28,9 @@ public class MormorDagnysDbContext(DbContextOptions options) : DbContext(options
         modelBuilder.ApplyConfiguration(new RecipeIngredientConfiguration());
         modelBuilder.ApplyConfiguration(new SupplierConfiguration());
         modelBuilder.ApplyConfiguration(new SupplierProductConfiguration());
+        modelBuilder.ApplyConfiguration(new AddressConfiguration());
+        modelBuilder.ApplyConfiguration(new EmailConfiguration());
+        modelBuilder.ApplyConfiguration(new PhoneConfiguration());
 
     }
 

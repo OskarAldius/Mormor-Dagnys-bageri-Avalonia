@@ -4,10 +4,17 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace Infrastructure.Configuration;
 
-public class IngredientConfiguraion : IEntityTypeConfiguration<Ingredient>
+public class IngredientConfiguration : IEntityTypeConfiguration<Ingredient>
 {
     public void Configure(EntityTypeBuilder<Ingredient> builder)
     {
-        throw new NotImplementedException();
+        builder.ToTable("ingredients");
+
+        builder.Property(i => i.Id)
+                .HasColumnName("id");
+
+        builder.Property(i => i.IngredientName)
+        .HasColumnName("ingredient_name")
+        .HasMaxLength(60).IsRequired();
     }
 }

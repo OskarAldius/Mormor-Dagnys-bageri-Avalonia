@@ -6,4 +6,6 @@ public class SupplierProduct : BaseEntity
     public int IngredientId { get; set; }
     public required string ArticleNumber { get; set; }
     public decimal PricePerKg { get; set; }
+    public Supplier Supplier { get; set; } = null!;
+    public Ingredient Ingredient { get; set; } = null!;
 }

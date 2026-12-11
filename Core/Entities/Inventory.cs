@@ -1,8 +1,9 @@
 namespace Core.Entities;
 
-public class Inventory
+public class Inventory : BaseEntity
 {
     public int IngredientId { get; set; }
-    public float QuantityKg { get; set; }
-    public float MinimumStockLevelKg { get; set; }
+    public decimal QuantityKg { get; set; }
+    public decimal MinimumStockLevelKg { get; set; }
+    public Ingredient Ingredient { get; set; } = null!;
 }

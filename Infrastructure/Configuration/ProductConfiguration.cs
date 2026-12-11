@@ -8,6 +8,11 @@ public class ProductConfiguration : IEntityTypeConfiguration<Product>
 {
     public void Configure(EntityTypeBuilder<Product> builder)
     {
-        throw new NotImplementedException();
+        builder.ToTable("products");
+
+        builder.Property(p => p.Id).HasColumnName("id");
+
+        builder.Property(p => p.ProductName)
+                .HasColumnName("product_name").HasMaxLength(60).IsRequired();
     }
 }

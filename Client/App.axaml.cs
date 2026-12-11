@@ -5,7 +5,7 @@ using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
 using Client.Helpers;
 using Client.ViewModels;
-using Infrastructure.Data.Testdata;
+using Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -41,18 +41,17 @@ public partial class App : Application
         var serviceProvider = collection.BuildServiceProvider();
         var vm = serviceProvider.GetRequiredService<MainWindowViewModel>();
 
-        // var context = serviceProvider.GetRequiredService<RunStoreDbContext>();
+        var context = serviceProvider.GetRequiredService<MormorDagnysDbContext>();
 
-        // try
-        // {
-        //     context.Database.Migrate();
-        //     SeedData.AddData(context);
-        // }
-        // catch (Exception ex)
-        // {
-        //     Console.WriteLine(ex.Message);
-        //     throw;
-        // }
+        try
+        {
+            context.Database.Migrate();
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine(ex.Message);
+            throw;
+        }
 
 
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)

@@ -2,7 +2,7 @@ using Core.Entities;
 using Infrastructure.Configuration;
 using Microsoft.EntityFrameworkCore;
 
-namespace Infrastructure.Data.Testdata;
+namespace Infrastructure.Data;
 
 public class MormorDagnysDbContext(DbContextOptions options) : DbContext(options)
 {

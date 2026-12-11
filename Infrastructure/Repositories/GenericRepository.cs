@@ -1,7 +1,6 @@
 using Core.Entities;
 using Core.Interfaces;
 using Infrastructure.Data;
-using Infrastructure.Data.Testdata;
 using Microsoft.EntityFrameworkCore;
 
 namespace Infrastructure.Repositories;

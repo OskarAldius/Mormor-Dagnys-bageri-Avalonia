@@ -2,6 +2,8 @@ using System;
 using Client.Enums;
 using Client.Factories;
 using Client.ViewModels;
+using Core.Interfaces;
+using Infrastructure.Repositories;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Client.Helpers;
@@ -13,11 +15,14 @@ public static class ServiceColletionExtensions
         collection.AddSingleton<MainWindowViewModel>();
         collection.AddSingleton<PageViewFactory>();
         collection.AddTransient<HomeViewModel>();
+        collection.AddTransient<InventoryViewModel>();
+        collection.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
 
 
         collection.AddSingleton<Func<PageViewEnum, ViewModelBase>>(c => name => name switch
        {
            PageViewEnum.Home => c.GetRequiredService<HomeViewModel>(),
+           PageViewEnum.Inventory => c.GetRequiredService<InventoryViewModel>(),
            _ => throw new InvalidOperationException()
        });
 

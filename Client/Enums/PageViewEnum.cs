@@ -2,5 +2,6 @@ namespace Client.Enums;
 
 public enum PageViewEnum
 {
-    Home
+    Home,
+    Inventory
 }

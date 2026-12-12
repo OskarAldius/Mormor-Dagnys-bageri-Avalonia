@@ -29,6 +29,12 @@
                             <Label Content="Home" />
                         </StackPanel>
                     </Button>
+                    <Button Classes="button" Command="{Binding GoToInventoryCommand}">
+                        <StackPanel Spacing="20" Orientation="Horizontal">
+                            <Label Padding="0 6" FontFamily="{DynamicResource IconFont}" Content="&#xE390;" />
+                            <Label Content="Inventory" />
+                        </StackPanel>
+                    </Button>
                 </StackPanel>
                 
             </Grid>

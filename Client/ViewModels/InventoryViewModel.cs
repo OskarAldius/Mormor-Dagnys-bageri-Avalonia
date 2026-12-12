@@ -35,6 +35,7 @@ public partial class InventoryViewModel : ViewModelBase
         _repo = repo;
         Init();
     }
+
     [RelayCommand]
     private async Task Search()
     {

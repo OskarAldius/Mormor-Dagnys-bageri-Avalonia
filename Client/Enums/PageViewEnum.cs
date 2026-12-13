@@ -4,5 +4,6 @@ public enum PageViewEnum
 {
     Home,
     Inventory,
-    Supplier
+    Supplier,
+    Purchase
 }

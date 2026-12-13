@@ -1,0 +1,63 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:Client.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="Client.Views.PurchaseView"
+             x:DataType="vm:PurchaseViewModel">
+
+             <Design.DataContext>
+              <vm:PurchaseViewModel></vm:PurchaseViewModel>
+             </Design.DataContext>
+
+             <StackPanel>
+              <TextBlock Classes="pageTitle" Text="{Binding PageTitle}"/>
+              <TextBox Text="{Binding SearchValue}"
+             PlaceholderText="Sök efter köp"
+             HorizontalAlignment="Left"
+             Width="600"
+             Padding="10"
+             FontSize="20"
+             FontWeight="SemiBold">
+      <TextBox.KeyBindings>
+        <KeyBinding Command="{Binding SearchCommand}" Gesture="Enter" />
+      </TextBox.KeyBindings>
+    </TextBox>
+
+          <Border BorderBrush="{DynamicResource DividerBrush}" BorderThickness=" 0 0 0 1" Padding="0 50 0 5">
+                    <Grid ColumnDefinitions="50,*,*,200,200,150,150,150" ShowGridLines="False">
+                        <Label Content="Id" />
+                        <Label Grid.Column="1" Content="KöpDatum"/>
+                        <Label Grid.Column="2" Content="LeverantörsNamn"/>
+                        <Label Grid.Column="3" Content="Ingridiens"/>
+                        <Label Grid.Column="4" Content="ArtikelNum"/>
+                        <Label Grid.Column="5" Content="MängdKg"/>
+                        <Label Grid.Column="6" Content="PrisPerKg"/>
+                        <Label Grid.Column="7" Content="TotalPris"/>
+                    </Grid>
+                </Border>
+                <ScrollViewer Height="300">
+                    <ItemsControl ItemsSource="{Binding Purchases}" Margin="0 10 0 0">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid ColumnDefinitions="50,*,*,200,200,150,150,150" ShowGridLines="False">
+                                    <Label Content="{Binding Id}"/>
+                                    <Label Grid.Column="1" Content="{Binding DateOfPurchase}"/>
+                                    <Label Grid.Column="2" Content="{Binding SupplierName}"/>
+                                    <Label Grid.Column="3" Content="{Binding IngredientName}"/>
+                                    <Label Grid.Column="4" Content="{Binding ArticleNumber}"/>
+                                    <Label Grid.Column="5" Content="{Binding AmountKg}"/>
+                                    <Label Grid.Column="6" Content="{Binding PricePerKg}"/>
+                                    <Label Grid.Column="7" Content="{Binding TotalPrice}"/>
+                                    
+                                </Grid>
+                            </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+
+
+             </StackPanel>
+
+</UserControl>

@@ -41,6 +41,12 @@
                             <Label Content="Supplier" />
                         </StackPanel>
                     </Button>
+                    <Button Classes="button" Command="{Binding GoToPurchaseCommand}">
+                        <StackPanel Spacing="20" Orientation="Horizontal">
+                            <Label Padding="0 6" FontFamily="{DynamicResource IconFont}" Content="&#xE60E;" />
+                            <Label Content="Purchase" />
+                        </StackPanel>
+                    </Button>
                 </StackPanel>
                 
             </Grid>

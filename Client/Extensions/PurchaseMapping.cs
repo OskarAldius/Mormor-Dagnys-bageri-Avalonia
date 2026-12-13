@@ -5,15 +5,15 @@ namespace Client.Extensions;
 
 public static class PurchaseMapping
 {
-    public static PurchaseListDto MapTo(this Purchase p) => new()
+    public static PurchaseListDto MapTo(this Purchase purchase) => new()
     {
-        Id = p.Id,
-        DateOfPurchase = p.DateOfPurchase.ToString("yyyy-MM-dd"),
-        SupplierName = p.Article.Supplier.Name,
-        IngredientName = p.Article.Ingredient.IngredientName,
-        ArticleNumber = p.Article.ArticleNumber,
-        AmountKg = p.AmountKg,
-        PricePerKg = p.Article.PricePerKg,
-        TotalPrice = p.AmountKg * p.Article.PricePerKg
+        Id = purchase.Id,
+        DateOfPurchase = purchase.DateOfPurchase.ToString("yyyy-MM-dd"),
+        SupplierName = purchase.Article.Supplier.Name,
+        IngredientName = purchase.Article.Ingredient.IngredientName,
+        ArticleNumber = purchase.Article.ArticleNumber,
+        AmountKg = purchase.AmountKg,
+        PricePerKg = purchase.Article.PricePerKg,
+        TotalPrice = purchase.AmountKg * purchase.Article.PricePerKg
     };
 }

@@ -47,6 +47,12 @@
                             <Label Content="Purchase" />
                         </StackPanel>
                     </Button>
+                    <Button Classes="button" Command="{Binding GoToRecipeCommand}">
+                        <StackPanel Spacing="20" Orientation="Horizontal">
+                            <Label Padding="0 6" FontFamily="{DynamicResource IconFont}" Content="&#xED8E;" />
+                            <Label Content="Recipe" />
+                        </StackPanel>
+                    </Button>
                 </StackPanel>
                 
             </Grid>

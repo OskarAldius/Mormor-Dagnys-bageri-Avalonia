@@ -5,5 +5,6 @@ public enum PageViewEnum
     Home,
     Inventory,
     Supplier,
-    Purchase
+    Purchase,
+    Recipe
 }

@@ -44,6 +44,28 @@ public partial class SupplierViewModel : ViewModelBase
     {
         await LoadSupplier();
     }
+    [RelayCommand]
+    private async Task Delete(int id)
+    {
+        try
+        {
+            if (_repo is null) return;
+
+            var supplier = await _repo.FindByIdAsync(id);
+
+            if (supplier is null) return;
+
+            _repo.Delete(supplier);
+
+            await _repo.SaveAllAsync();
+
+            await LoadSupplier();
+        }
+        catch (Exception ex)
+        {
+            System.Console.WriteLine(ex.Message);
+        }
+    }
 
     private async Task LoadSupplier()
     {

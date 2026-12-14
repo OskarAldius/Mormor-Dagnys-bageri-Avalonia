@@ -1,0 +1,60 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:Client.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="Client.Views.EditSupplierView"
+             x:DataType="vm:EditSupplierViewModel">
+
+             <Design.DataContext>
+              <vm:EditSupplierViewModel></vm:EditSupplierViewModel>
+             </Design.DataContext>
+<StackPanel>
+    <TextBlock Classes="pageTitle" Text="{Binding PageTitle}" />
+    <Border HorizontalAlignment="Center" VerticalAlignment="Center" BorderBrush="{DynamicResource DividerBrush}" BorderThickness="0" Padding="0 30">
+    
+      <StackPanel>
+      
+        <StackPanel Orientation="Horizontal" Spacing="20">
+          <Grid
+            RowSpacing="10"
+            ColumnSpacing="10"
+            ColumnDefinitions="200,*"
+            RowDefinitions="Auto,Auto,Auto,Auto,Auto"
+            ShowGridLines="False">
+
+            <Label Classes="looks" Grid.Column="0" Grid.Row="0" HorizontalAlignment="Right" Content="Namn" />
+            <Label Classes="looks" Grid.Column="0" Grid.Row="1" HorizontalAlignment="Right" Content="Kontaktperson" />
+            <Label Classes="looks" Grid.Column="0" Grid.Row="2" HorizontalAlignment="Right" Content="Adress" />
+            <Label Classes="looks" Grid.Column="0" Grid.Row="3" HorizontalAlignment="Right" Content="E-post" />
+            <Label Classes="looks" Grid.Column="0" Grid.Row="4" HorizontalAlignment="Right" Content="Telefon" />
+
+            <TextBox Text="{Binding Name}" Grid.Column="1" Grid.Row="0" HorizontalAlignment="Left" />
+            <TextBox Text="{Binding ContactPerson}" Grid.Column="1" Grid.Row="1" HorizontalAlignment="Left" />
+            <TextBox Text="{Binding Address}" Grid.Column="1" Grid.Row="2" HorizontalAlignment="Left" />
+            <TextBox Text="{Binding Email}" Grid.Column="1" Grid.Row="3" HorizontalAlignment="Left" />
+            <TextBox Text="{Binding Phone}" Grid.Column="1" Grid.Row="4" HorizontalAlignment="Left" />
+          </Grid>
+         
+        </StackPanel>
+       
+        <StackPanel Spacing="20" Margin="0 30 0 0" Orientation="Horizontal" HorizontalAlignment="Center">
+          <Button Classes="button" Command="{Binding SaveCommand}">
+            <StackPanel Orientation="Horizontal">
+              <Label Padding="5" FontFamily="{DynamicResource IconFont}" Content="&#xe248;" />
+              <Label Content="Spara" />
+            </StackPanel>
+          </Button>
+          <Button Classes="button" Command="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).GoToSupplierCommand}">
+            <StackPanel Orientation="Horizontal">
+              <Label Padding="5" FontFamily="{DynamicResource IconFont}" Content="&#xe08a;" />
+              <Label Content="Avbryt" />
+            </StackPanel>
+          </Button>
+        </StackPanel>
+      </StackPanel>
+    </Border>
+  </StackPanel>
+</UserControl>
+

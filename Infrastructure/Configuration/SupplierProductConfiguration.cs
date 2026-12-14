@@ -22,7 +22,7 @@ public class SupplierProductConfiguration : IEntityTypeConfiguration<SupplierPro
 
 
         builder.HasOne(sp => sp.Supplier).WithMany()
-            .HasForeignKey(sp => sp.SupplierId).OnDelete(DeleteBehavior.Restrict);
+            .HasForeignKey(sp => sp.SupplierId).OnDelete(DeleteBehavior.SetNull);
 
 
         builder.HasOne(sp => sp.Ingredient).WithMany()

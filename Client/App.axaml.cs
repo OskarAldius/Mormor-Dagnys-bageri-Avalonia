@@ -41,17 +41,17 @@ public partial class App : Application
         var serviceProvider = collection.BuildServiceProvider();
         var vm = serviceProvider.GetRequiredService<MainWindowViewModel>();
 
-        var context = serviceProvider.GetRequiredService<MormorDagnysDbContext>();
+        // var context = serviceProvider.GetRequiredService<MormorDagnysDbContext>();
 
-        try
-        {
-            context.Database.Migrate();
-        }
-        catch (Exception ex)
-        {
-            Console.WriteLine(ex.Message);
-            throw;
-        }
+        // try
+        // {
+        //     context.Database.Migrate();
+        // }
+        // catch (Exception ex)
+        // {
+        //     Console.WriteLine(ex.Message);
+        //     throw;
+        // }
 
 
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)

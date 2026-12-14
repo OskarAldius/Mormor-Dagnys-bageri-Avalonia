@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Infrastructure.Data;
 
-public class MormorDagnysDbContext(DbContextOptions options) : DbContext(options)
+public class MormorDagnysDbContext(DbContextOptions<MormorDagnysDbContext> options) : DbContext(options)
 {
     public DbSet<Ingredient> Ingredients { get; set; }
     public DbSet<Inventory> Inventories { get; set; }

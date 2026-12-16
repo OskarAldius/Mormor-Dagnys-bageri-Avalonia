@@ -388,7 +388,7 @@ namespace Infrastructure.Data.Migrations
             modelBuilder.Entity("Core.Entities.SupplierProduct", b =>
                 {
                     b.HasOne("Core.Entities.Ingredient", "Ingredient")
-                        .WithMany()
+                        .WithMany("SupplierProducts")
                         .HasForeignKey("IngredientId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
@@ -401,6 +401,11 @@ namespace Infrastructure.Data.Migrations
                     b.Navigation("Ingredient");
 
                     b.Navigation("Supplier");
+                });
+
+            modelBuilder.Entity("Core.Entities.Ingredient", b =>
+                {
+                    b.Navigation("SupplierProducts");
                 });
 
             modelBuilder.Entity("Core.Entities.Product", b =>

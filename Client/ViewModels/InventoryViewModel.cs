@@ -42,6 +42,30 @@ public partial class InventoryViewModel : ViewModelBase
         await LoadInventory();
     }
 
+    [RelayCommand]
+    private async Task Delete(int id)
+    {
+        try
+        {
+            if (_repo is null) return;
+
+            var inventory = await _repo.FindByIdAsync(id);
+
+            if (inventory is null) return;
+
+            _repo.Delete(inventory);
+
+            await _repo.SaveAllAsync();
+
+            await LoadInventory();
+        }
+        catch (Exception ex)
+        {
+            System.Console.WriteLine(ex.Message);
+        }
+    }
+
+
 
 
     private async void Init()

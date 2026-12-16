@@ -1,0 +1,59 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:Client.ViewModels"
+             xmlns:dto="using:Client.DTOs"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="Client.Views.AddInventoryView"
+             x:DataType="vm:AddInventoryViewModel">
+
+    <Design.DataContext>
+        <vm:AddInventoryViewModel />
+    </Design.DataContext>
+
+    <StackPanel>
+        <TextBlock Classes="pageTitle" Text="{Binding PageTitle}" />
+        <Border HorizontalAlignment="Center" Padding="0 30" BorderBrush="{DynamicResource AccentBorder}" BorderThickness="0">
+            <StackPanel>
+                <Grid RowSpacing="10" ColumnSpacing="10" ColumnDefinitions="300,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" ShowGridLines="false">
+                    <Label HorizontalAlignment="Right" Content="Ingrediens:" />
+                    <Label HorizontalAlignment="Right" Grid.Row="1" Content="Mängd Kg:" />
+                    <Label HorizontalAlignment="Right" Grid.Row="2" Content="Minimum Kg:" />
+                    <Label HorizontalAlignment="Right" Grid.Row="3" Content="Leverantör:" />
+                    <Label HorizontalAlignment="Right" Grid.Row="4" Content="Artikelnummer:" />
+                    <Label HorizontalAlignment="Right" Grid.Row="5" Content="Pris/Kg:" />
+
+                    <TextBox Text="{Binding IngredientName}" Grid.Column="1" HorizontalAlignment="Left" />
+                   <TextBox Text="{Binding QuantityKg}" Grid.Column="1" Grid.Row="1" HorizontalAlignment="Left" />
+                    <TextBox Text="{Binding MinimumStockLevelKg}" Grid.Column="1" Grid.Row="2" HorizontalAlignment="Left" />
+                    <ComboBox Grid.Column="1" Grid.Row="3" HorizontalAlignment="Left" MinWidth="250"
+                              ItemsSource="{Binding Suppliers}"
+                              SelectedItem="{Binding SelectedSupplier}"
+                              PlaceholderText="Välj leverantör">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate x:DataType="dto:SupplierListDto">
+                                <TextBlock Text="{Binding Name}" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                    <TextBox Text="{Binding ArticleNumber}" Grid.Column="1" Grid.Row="4" HorizontalAlignment="Left" />
+                    <TextBox Text="{Binding PricePerKg}" Grid.Column="1" Grid.Row="5" HorizontalAlignment="Left" />
+                </Grid>
+
+                <StackPanel Spacing="20" Margin="0 30 0 0" Orientation="Horizontal" HorizontalAlignment="Center">
+                    <Button Classes="button" Command="{Binding SaveCommand}">
+                        <StackPanel Orientation="Horizontal">
+                            <Label Content="Spara" />
+                        </StackPanel>
+                    </Button>
+                    <Button Classes="button" Command="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).GoToInventoryCommand}">
+                        <StackPanel Orientation="Horizontal">
+                            <Label Content="Avbryt" />
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</UserControl>

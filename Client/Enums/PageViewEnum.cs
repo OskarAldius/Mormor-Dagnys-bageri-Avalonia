@@ -8,5 +8,7 @@ public enum PageViewEnum
     Purchase,
     Recipe,
     EditSupplier,
-    AddSupplier
+    AddSupplier,
+    EditInventory,
+    AddInventory
 }

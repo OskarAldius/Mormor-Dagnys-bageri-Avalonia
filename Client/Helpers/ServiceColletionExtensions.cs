@@ -21,6 +21,8 @@ public static class ServiceColletionExtensions
         collection.AddTransient<RecipeViewModel>();
         collection.AddTransient<EditSupplierViewModel>();
         collection.AddTransient<AddSupplierViewModel>();
+        collection.AddTransient<EditInventoryViewModel>();
+        collection.AddTransient<AddInventoryViewModel>();
         collection.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
 
 
@@ -33,6 +35,8 @@ public static class ServiceColletionExtensions
            PageViewEnum.Recipe => c.GetRequiredService<RecipeViewModel>(),
            PageViewEnum.EditSupplier => c.GetRequiredService<EditSupplierViewModel>(),
            PageViewEnum.AddSupplier => c.GetRequiredService<AddSupplierViewModel>(),
+           PageViewEnum.EditInventory => c.GetRequiredService<EditInventoryViewModel>(),
+           PageViewEnum.AddInventory => c.GetRequiredService<AddInventoryViewModel>(),
            _ => throw new InvalidOperationException()
        });
 

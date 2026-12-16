@@ -41,6 +41,20 @@ public partial class MainWindowViewModel : ViewModelBase
         await vm.Init(id);
         CurrentView = vm;
     }
+    [RelayCommand]
+    private async Task GoToEditInventory(int id)
+    {
+        var vm = (EditInventoryViewModel)_pageViewFactory!.LoadPageViewModel(Enums.PageViewEnum.EditInventory);
+        await vm.Init(id);
+        CurrentView = vm;
+    }
+    [RelayCommand]
+    private async Task GoToAddInventory()
+    {
+        var vm = (AddInventoryViewModel)_pageViewFactory!.LoadPageViewModel(Enums.PageViewEnum.AddInventory);
+        await vm.Init();
+        CurrentView = vm;
+    }
 
 
 }

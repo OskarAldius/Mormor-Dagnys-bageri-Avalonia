@@ -36,7 +36,6 @@ public partial class SupplierViewModel : ViewModelBase
     [RelayCommand]
     private async Task Search()
     {
-        Console.WriteLine(SearchValue);
         await LoadSupplier();
     }
 

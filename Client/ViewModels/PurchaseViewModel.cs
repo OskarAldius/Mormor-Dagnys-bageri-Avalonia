@@ -34,7 +34,6 @@ public partial class PurchaseViewModel : ViewModelBase
     [RelayCommand]
     private async Task Search()
     {
-        Console.WriteLine(SearchValue);
         await LoadPurchase();
     }
 

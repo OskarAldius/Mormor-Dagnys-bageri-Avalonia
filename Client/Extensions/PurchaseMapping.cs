@@ -9,7 +9,7 @@ public static class PurchaseMapping
     {
         Id = purchase.Id,
         DateOfPurchase = purchase.DateOfPurchase.ToString("yyyy-MM-dd"),
-        SupplierName = purchase.Article.Supplier?.Name ?? "Saknar leverantör",
+        SupplierName = purchase.Article.Supplier?.Name ?? "Null",
         IngredientName = purchase.Article.Ingredient.IngredientName,
         ArticleNumber = purchase.Article.ArticleNumber,
         AmountKg = purchase.AmountKg,

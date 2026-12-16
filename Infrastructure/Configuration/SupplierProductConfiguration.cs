@@ -25,7 +25,11 @@ public class SupplierProductConfiguration : IEntityTypeConfiguration<SupplierPro
             .HasForeignKey(sp => sp.SupplierId).OnDelete(DeleteBehavior.SetNull);
 
 
-        builder.HasOne(sp => sp.Ingredient).WithMany()
-            .HasForeignKey(sp => sp.IngredientId).OnDelete(DeleteBehavior.Restrict);
+
+        builder.HasOne(sp => sp.Ingredient)
+            .WithMany(i => i.SupplierProducts)
+            .HasForeignKey(sp => sp.IngredientId)
+            .OnDelete(DeleteBehavior.Restrict);
+
     }
 }

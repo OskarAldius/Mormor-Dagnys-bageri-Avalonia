@@ -25,29 +25,41 @@
       </TextBox.KeyBindings>
     </TextBox>
 
-          <Border BorderBrush="{DynamicResource DividerBrush}" BorderThickness=" 0 0 0 1" Padding="0 50 0 5">
-                    <Grid ColumnDefinitions="*,1.2*,1.8*,2*" ShowGridLines="False">
-                        <Label Content="Id" />
-                        <Label Grid.Column="1" Content="IngridiensNamn"/>
-                        <Label Grid.Column="2" Content="MängdKg"/>
-                        <Label Grid.Column="3" Content="MinimumKg"/>
-                    </Grid>
-                </Border>
-                <ScrollViewer Height="300">
-                    <ItemsControl ItemsSource="{Binding Inventories}" Margin="0 10 0 0">
-                        <ItemsControl.ItemTemplate>
-                            <DataTemplate>
-                                <Grid ColumnDefinitions="*,1.2*,1.8*,2*" ShowGridLines="False">
-                                    <Label Content="{Binding Id}"/>
-                                    <Label Grid.Column="1" Content="{Binding IngredientName}"/>
-                                    <Label Grid.Column="2" Content="{Binding QuantityKg}"/>
-                                    <Label Grid.Column="3" Content="{Binding MinimumStockLevelKg}"/>
-                                    
-                                </Grid>
-                            </DataTemplate>
-                            </ItemsControl.ItemTemplate>
-                        </ItemsControl>
-                    </ScrollViewer>
+         
+<Border BorderBrush="{DynamicResource DividerBrush}"
+        BorderThickness="0 0 0 1"
+        Padding="0 50 0 5">
+
+    <Grid ColumnDefinitions="0.5*,1.5*,1.5*,1.5*,1.5*,1.5*,1.5*">
+        <Label Content="Id"/>
+        <Label Grid.Column="1" Content="Ingrediens"/>
+        <Label Grid.Column="2" Content="Mängd Kg"/>
+        <Label Grid.Column="3" Content="Minimum Kg"/>
+        <Label Grid.Column="4" Content="Leverantör"/>
+        <Label Grid.Column="5" Content="Artikelnummer"/>
+        <Label Grid.Column="6" Content="Pris/Kg"/>
+    </Grid>
+</Border>
+
+<ScrollViewer Height="300">
+    <ItemsControl ItemsSource="{Binding Inventories}" Margin="0 10 0 0">
+        <ItemsControl.ItemTemplate>
+            <DataTemplate>
+                <Grid ColumnDefinitions="0.5*,1.5*,1.5*,1.5*,1.5*,1.5*,1.5*">
+
+                    <Label Content="{Binding Id}"/>
+                    <Label Grid.Column="1" Content="{Binding IngredientName}"/>
+                    <Label Grid.Column="2" Content="{Binding QuantityKg}"/>
+                    <Label Grid.Column="3" Content="{Binding MinimumStockLevelKg}"/>
+                    <Label Grid.Column="4" Content="{Binding SupplierName}"/>
+                    <Label Grid.Column="5" Content="{Binding ArticleNumber}"/>
+                    <Label Grid.Column="6" Content="{Binding PricePerKg}"/>
+
+                </Grid>
+            </DataTemplate>
+        </ItemsControl.ItemTemplate>
+    </ItemsControl>
+</ScrollViewer>
 
 
              </StackPanel>

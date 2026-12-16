@@ -8,6 +8,6 @@ public class InventorySpecification : BaseSpecification<Inventory>
      || c.Ingredient.IngredientName.ToLower().Contains(searchValue.ToLower())
      )
     {
-        AddInclude(i => i.Ingredient);
+        AddInclude("Ingredient.SupplierProducts.Supplier");
     }
 }

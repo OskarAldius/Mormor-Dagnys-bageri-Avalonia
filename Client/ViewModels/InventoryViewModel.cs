@@ -39,7 +39,6 @@ public partial class InventoryViewModel : ViewModelBase
     [RelayCommand]
     private async Task Search()
     {
-        Console.WriteLine(SearchValue);
         await LoadInventory();
     }
 

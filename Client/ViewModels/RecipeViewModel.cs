@@ -36,7 +36,6 @@ public partial class RecipeViewModel : ViewModelBase
     [RelayCommand]
     private async Task Search()
     {
-        Console.WriteLine(SearchValue);
         await LoadRecipe();
     }
 

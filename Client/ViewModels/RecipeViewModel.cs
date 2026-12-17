@@ -58,7 +58,7 @@ public partial class RecipeViewModel : ViewModelBase
 
         catch (Exception ex)
         {
-            Console.WriteLine(ex.Message);
+            throw new(ex.Message);
         }
     }
 }

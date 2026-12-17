@@ -62,7 +62,7 @@ public partial class SupplierViewModel : ViewModelBase
         }
         catch (Exception ex)
         {
-            System.Console.WriteLine(ex.Message);
+            throw new(ex.Message);
         }
     }
 
@@ -80,7 +80,7 @@ public partial class SupplierViewModel : ViewModelBase
 
         catch (Exception ex)
         {
-            Console.WriteLine(ex.Message);
+            throw new(ex.Message);
         }
     }
 

@@ -49,7 +49,7 @@ public partial class EditSupplierViewModel : ViewModelBase
         }
         catch (Exception ex)
         {
-            Console.WriteLine(ex.Message);
+            throw new(ex.Message);
         }
     }
 
@@ -79,10 +79,9 @@ public partial class EditSupplierViewModel : ViewModelBase
             await _repository!.SaveAllAsync();
 
         }
-        catch (Exception)
+        catch (Exception ex)
         {
-            Console.WriteLine("Något gick fel.");
-
+            throw new(ex.Message);
         }
     }
 

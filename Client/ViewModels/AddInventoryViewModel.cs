@@ -81,7 +81,7 @@ public partial class AddInventoryViewModel : ViewModelBase
         }
         catch (Exception ex)
         {
-            Console.WriteLine(ex.Message);
+            throw new(ex.Message);
         }
     }
 
@@ -94,7 +94,7 @@ public partial class AddInventoryViewModel : ViewModelBase
         }
         catch (Exception ex)
         {
-            Console.WriteLine(ex.Message);
+            throw new(ex.Message);
         }
     }
     private void ClearData()

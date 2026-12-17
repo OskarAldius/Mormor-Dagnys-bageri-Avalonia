@@ -56,7 +56,7 @@ public partial class PurchaseViewModel : ViewModelBase
 
         catch (Exception ex)
         {
-            Console.WriteLine(ex.Message);
+            throw new(ex.Message);
         }
     }
 }

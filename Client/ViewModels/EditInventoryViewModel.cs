@@ -70,7 +70,7 @@ public partial class EditInventoryViewModel : ViewModelBase
         }
         catch (Exception ex)
         {
-            Console.WriteLine(ex.Message);
+            throw new(ex.Message);
         }
     }
     private async Task<Inventory?> FindInventory()
@@ -107,7 +107,7 @@ public partial class EditInventoryViewModel : ViewModelBase
         }
         catch (Exception ex)
         {
-            Console.WriteLine(ex.Message);
+            throw new(ex.Message);
         }
     }
 

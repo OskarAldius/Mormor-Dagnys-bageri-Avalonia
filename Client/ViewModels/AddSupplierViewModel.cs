@@ -56,9 +56,9 @@ public partial class AddSupplierViewModel : ViewModelBase
 
             ClearData();
         }
-        catch (Exception)
+        catch (Exception ex)
         {
-            Console.WriteLine("Något gick fel.");
+            throw new(ex.Message);
         }
     }
 

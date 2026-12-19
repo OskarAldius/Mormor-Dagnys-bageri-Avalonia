@@ -50,7 +50,7 @@ public partial class RecipeViewModel : ViewModelBase
         {
             if (_repo is not null)
             {
-                var entities = await _repo.ListAsync(new RecipeSpecification(SearchValue, null));
+                var entities = await _repo.ListAsync(new RecipeSpecification(SearchValue));
                 Recipes = new ObservableCollection<RecipeListDto>([.. entities.Select(p => p.MapTo())]);
             }
 
@@ -58,7 +58,7 @@ public partial class RecipeViewModel : ViewModelBase
 
         catch (Exception ex)
         {
-            throw new(ex.Message);
+            Console.WriteLine(ex.Message);
         }
     }
 }

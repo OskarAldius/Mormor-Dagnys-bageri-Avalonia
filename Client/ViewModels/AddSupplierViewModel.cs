@@ -31,7 +31,7 @@ public partial class AddSupplierViewModel : ViewModelBase
     public AddSupplierViewModel(IGenericRepository<Supplier> repository)
     {
         _repository = repository;
-        PageTitle = "Uppdatera leverantör";
+        PageTitle = "Lägg till leverantör";
     }
 
 
@@ -58,7 +58,7 @@ public partial class AddSupplierViewModel : ViewModelBase
         }
         catch (Exception ex)
         {
-            throw new(ex.Message);
+            Console.WriteLine(ex.Message);
         }
     }
 

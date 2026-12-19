@@ -42,7 +42,7 @@ public partial class AddInventoryViewModel : ViewModelBase
     {
         _repository = repository;
         _supplierRepository = supplierRepository;
-        PageTitle = "Lägg till råvara";
+        PageTitle = "Lägg till Inventory";
     }
 
 
@@ -81,7 +81,7 @@ public partial class AddInventoryViewModel : ViewModelBase
         }
         catch (Exception ex)
         {
-            throw new(ex.Message);
+            Console.WriteLine(ex.Message);
         }
     }
 
@@ -94,7 +94,7 @@ public partial class AddInventoryViewModel : ViewModelBase
         }
         catch (Exception ex)
         {
-            throw new(ex.Message);
+            Console.WriteLine(ex.Message);
         }
     }
     private void ClearData()

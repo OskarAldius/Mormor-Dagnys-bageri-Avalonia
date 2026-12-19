@@ -14,7 +14,7 @@
              <StackPanel>
               <TextBlock Classes="pageTitle" Text="{Binding PageTitle}"/>
               <TextBox Text="{Binding SearchValue}"
-             PlaceholderText="Sök efter Ingridiens namn"
+             PlaceholderText="Sök efter ingredienser namn"
              HorizontalAlignment="Left"
              Width="600"
              Padding="10"

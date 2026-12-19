@@ -20,7 +20,7 @@
 
                 <StackPanel Grid.Row="0" Spacing="10">
                     <StackPanel Orientation="Horizontal" Spacing="20">
-                        <TextBlock VerticalAlignment="Center" Text="Westcoast Education" FontSize="20" Foreground="{DynamicResource ForegroundColor}" />
+                        <TextBlock VerticalAlignment="Center" Text="MormorDagnys Bageri" FontSize="20" Foreground="{DynamicResource ForegroundColor}" />
                     </StackPanel>
                     
                     <Button Classes="button" Command="{Binding GoToHomeCommand}">

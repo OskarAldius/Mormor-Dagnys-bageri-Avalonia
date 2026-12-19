@@ -31,7 +31,7 @@
                         <Label Content="Id" />
                         <Label Grid.Column="1" Content="ProduktNamn"/>
                         <Label Grid.Column="2" Content="MängdIngri"/>
-                        <Label Grid.Column="3" Content="Ingridienser"/>
+                        <Label Grid.Column="3" Content="ingrediens"/>
                     </Grid>
                 </Border>
                 <ScrollViewer Height="300">

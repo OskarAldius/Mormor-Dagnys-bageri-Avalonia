@@ -49,13 +49,13 @@ public partial class EditSupplierViewModel : ViewModelBase
         }
         catch (Exception ex)
         {
-            throw new(ex.Message);
+            Console.WriteLine(ex.Message);
         }
     }
 
     private async Task<Supplier?> FindSupplier()
     {
-        var result = await _repository!.ListAsync(new SupplierSpecification(null, null, _id));
+        var result = await _repository!.ListAsync(new SupplierSpecification(null, _id));
         return result.FirstOrDefault();
     }
 
@@ -81,7 +81,7 @@ public partial class EditSupplierViewModel : ViewModelBase
         }
         catch (Exception ex)
         {
-            throw new(ex.Message);
+            Console.WriteLine(ex.Message);
         }
     }
 

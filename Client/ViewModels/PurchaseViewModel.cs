@@ -48,7 +48,7 @@ public partial class PurchaseViewModel : ViewModelBase
         {
             if (_repo is not null)
             {
-                var entities = await _repo.ListAsync(new PurchaseSpecification(SearchValue, null));
+                var entities = await _repo.ListAsync(new PurchaseSpecification(SearchValue));
                 Purchases = new ObservableCollection<PurchaseListDto>([.. entities.Select(p => p.MapTo())]);
             }
 
@@ -56,7 +56,7 @@ public partial class PurchaseViewModel : ViewModelBase
 
         catch (Exception ex)
         {
-            throw new(ex.Message);
+            Console.WriteLine(ex.Message);
         }
     }
 }

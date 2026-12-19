@@ -18,7 +18,7 @@
     <ResourceDictionary>
         <FontFamily x:Key="IconFont">avares://Client/Appearance/Fonts/Phosphor.ttf#Phosphor</FontFamily>
         <ResourceDictionary.MergedDictionaries>
-            <ResourceInclude Source="/Appearance/Styles/AppReasources.axaml"></ResourceInclude>
+            <ResourceInclude Source="/Appearance/Styles/AppResources.axaml"></ResourceInclude>
         </ResourceDictionary.MergedDictionaries>
     </ResourceDictionary>
 </Application.Resources>

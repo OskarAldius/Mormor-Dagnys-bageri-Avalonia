@@ -70,12 +70,12 @@ public partial class EditInventoryViewModel : ViewModelBase
         }
         catch (Exception ex)
         {
-            throw new(ex.Message);
+            Console.WriteLine(ex.Message);
         }
     }
     private async Task<Inventory?> FindInventory()
     {
-        var result = await _repository!.ListAsync(new InventorySpecification(null, null, _id));
+        var result = await _repository!.ListAsync(new InventorySpecification(null, _id));
         return result.FirstOrDefault();
     }
 
@@ -107,7 +107,7 @@ public partial class EditInventoryViewModel : ViewModelBase
         }
         catch (Exception ex)
         {
-            throw new(ex.Message);
+            Console.WriteLine(ex.Message);
         }
     }
 

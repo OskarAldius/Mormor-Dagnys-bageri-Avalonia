@@ -9,7 +9,6 @@ using CommunityToolkit.Mvvm.Input;
 using Core.Entities;
 using Core.Interfaces;
 using Core.Specifications;
-using Infrastructure.Data.Migrations;
 
 namespace Client.ViewModels;
 
@@ -61,7 +60,7 @@ public partial class InventoryViewModel : ViewModelBase
         }
         catch (Exception ex)
         {
-            throw new(ex.Message);
+            Console.WriteLine(ex.Message);
         }
     }
 
@@ -87,7 +86,7 @@ public partial class InventoryViewModel : ViewModelBase
 
         catch (Exception ex)
         {
-            throw new(ex.Message);
+            Console.WriteLine(ex.Message);
         }
     }
 }
